@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Main Floating Navbar Frame */
+.header-navbar {
+    font-family: 'Inter', sans-serif;
+    background: rgba(8, 7, 16, 0.75); /* Dark matching container overlay */
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 10px 0;
+    z-index: 1000;
+}
+
+/* Brand / Logo Styling */
+.navbar-logo-link {
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+.navbar-logo-link:hover {
+    transform: scale(1.02);
+}
+.logo-icon-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.logo-gradient-icon {
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, #3b82f6 0%, #ff3366 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.logo-text {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+/* Premium Link Actions */
+.nav-premium-link {
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+.nav-premium-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.04);
+}
+.nav-premium-link.active {
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.08);
+    font-weight: 600;
+}
+
+/* Center Form Component: Smart Input Field */
+.header-search-form {
+    width: 100%;
+    max-width: 420px;
+}
+.search-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    height: 36px;
+    transition: all 0.25s ease;
+}
+.search-input-group:focus-within {
+    border-color: rgba(59, 130, 246, 0.5);
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+.search-icon-addon {
+    color: #6b7280;
+    padding-left: 12px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+}
+.search-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0 12px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    outline: none;
+}
+.search-field::placeholder {
+    color: #555861;
+}
+.voice-search-trigger {
+    color: #9ca3af;
+    padding-right: 12px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.voice-search-trigger:hover {
+    color: #4ade80; /* Changes to soft green highlight on micro-hover */
+}
+
+/* Right System Controls Utility Buttons */
+.icon-btn-utility {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #e5e7eb;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.icon-btn-utility:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+/* Live Active Notification Ping Indicator */
+.notification-glowing-badge {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    width: 7px;
+    height: 7px;
+    background-color: #ff3366; /* Vibrant Red accent notification */
+    border-radius: 50%;
+    box-shadow: 0 0 8px #ff3366;
+}
+
+/* User Profile Trigger Action */
+.profile-trigger-wrapper {
+    text-decoration: none;
+    cursor: pointer;
+}
+.avatar-placeholder {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: border-color 0.2s ease;
+}
+.profile-trigger-wrapper:hover .avatar-placeholder {
+    border-color: #3b82f6;
+}
+.profile-name {
+    color: #e5e7eb;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.profile-trigger-wrapper:hover .profile-name {
+    color: #ffffff;
+}
