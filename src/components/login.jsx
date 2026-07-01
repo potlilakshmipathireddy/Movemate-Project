@@ -13,7 +13,7 @@ function Login({ switchToRegister }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    console.log("Testing github....");
     try {
       const response = await fetch("http://localhost:8080/auth/generateToken", {
         method: "POST",
