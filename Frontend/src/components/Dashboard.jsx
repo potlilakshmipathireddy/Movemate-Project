@@ -19,7 +19,6 @@ import "./Dashboard.css";
 function Dashboard() {
   const location = useLocation();
   const navigate = useNavigate();
-
   const [userData, setUserData] = useState("");
 
   const menuItems = [
@@ -51,7 +50,6 @@ function Dashboard() {
           navigate("/");
           throw new Error("Unauthorized");
         }
-
         return res.text();
       })
       .then((data) => {
@@ -70,9 +68,7 @@ function Dashboard() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            refreshToken: refreshToken,
-          }),
+          body: JSON.stringify({ refreshToken: refreshToken }),
         });
       }
     } catch (error) {
@@ -85,262 +81,138 @@ function Dashboard() {
   };
 
   return (
-    <div className="dashboard-wrapper">
+    <div className="premium-canvas dashboard-wrapper">
+      {/* Dynamic Ambient Glow Nodes */}
+      <div className="glow-sphere glow-1"></div>
+      <div className="glow-sphere glow-2"></div>
+
       <Header />
 
-      <div className="d-flex main-content-layout">
-
-        {/* Sidebar */}
-
+      <div className="main-content-layout">
+        
+        {/* Sidebar Structure */}
         <aside className="sidebar-container">
-
           <div className="sidebar-brand">
             <i className="bi bi-cpu-fill brand-logo-icon"></i>
             <span className="brand-name">Sahara</span>
           </div>
 
           <nav className="sidebar-menu">
-
-            {menuItems.map((item, index) => (
-
-              <Link
-                key={index}
-                to={item.path}
-                className={`sidebar-link ${
-                  location.pathname.toLowerCase() ===
-                  item.path.toLowerCase()
-                    ? "active"
-                    : ""
-                }`}
-              >
-                <span className="link-icon">
-                  {item.icon}
-                </span>
-
-                <span className="link-text">
-                  {item.name}
-                </span>
-
-              </Link>
-
-            ))}
-
+            {menuItems.map((item, index) => {
+              const isActive = location.pathname.toLowerCase() === item.path.toLowerCase();
+              return (
+                <Link
+                  key={index}
+                  to={item.path}
+                  className={`sidebar-link ${isActive ? "active" : ""}`}
+                >
+                  <span className="link-icon">{item.icon}</span>
+                  <span className="link-text">{item.name}</span>
+                </Link>
+              );
+            })}
           </nav>
 
-          <button
-            onClick={handleLogout}
-            className="btn-sidebar-logout"
-          >
-            <FaSignOutAlt className="me-2" />
-            Logout
+          <button onClick={handleLogout} className="btn-sidebar-logout">
+            <FaSignOutAlt />
+            <span>Logout Axis</span>
           </button>
-
         </aside>
 
-        {/* Main Content */}
-
+        {/* Feed Architecture */}
         <main className="dashboard-feed">
-
-          <div className="feed-header mb-4">
-
+          
+          {/* Welcome Panel */}
+          <div className="feed-header">
             <h1 className="welcome-title">
-              Welcome Back,
-              <span className="highlight-text">
-                {" "}
-                {userData || "Explorer"}
-              </span>
-              !
+              Welcome Back, <span className="highlight-text">{userData || "Explorer"}</span>!
             </h1>
-
             <p className="welcome-subtitle">
-              Here's what's happening with your connections today.
+              Here is your verified dashboard synchronization summary for today.
             </p>
-
           </div>
-                    {/* Stats Analytics Row */}
 
-          <div className="analytics-grid mb-4">
-
+          {/* Grid Analytics Row */}
+          <div className="analytics-grid">
             {[
-              {
-                icon: <FaHome />,
-                title: "Accommodations",
-                value: "3",
-                color: "#3b82f6",
-              },
-              {
-                icon: <FaUsers />,
-                title: "Matches Found",
-                value: "24",
-                color: "#4ade80",
-              },
-              {
-                icon: <FaStar />,
-                title: "Your Rating",
-                value: "4.8",
-                color: "#fbbf24",
-              },
-              {
-                icon: <FaWallet />,
-                title: "Monthly Expenses",
-                value: "$45.50",
-                color: "#a78bfa",
-              },
+              { icon: <FaHome />, title: "Accommodations", value: "3", color: "#3b82f6" },
+              { icon: <FaUsers />, title: "Matches Found", value: "24", color: "#10b981" },
+              { icon: <FaStar />, title: "Your Rating", value: "4.8", color: "#fbbf24" },
+              { icon: <FaWallet />, title: "Monthly Expenses", value: "$45.50", color: "#a855f7" },
             ].map((item, i) => (
-
               <div key={i} className="analytics-card">
-
                 <div
                   className="card-icon-frame"
                   style={{
                     color: item.color,
                     backgroundColor: `${item.color}15`,
+                    border: `1px solid ${item.color}30`,
                   }}
                 >
                   {item.icon}
                 </div>
-
                 <div className="card-data">
                   <span className="data-title">{item.title}</span>
                   <h3 className="data-value">{item.value}</h3>
                 </div>
-
               </div>
-
             ))}
-
           </div>
 
-          {/* Quick Actions */}
-
-          <div className="section-block mb-4">
-
-            <h2 className="section-title mb-3">
-              Quick Actions
-            </h2>
-
+          {/* Quick Custom Actions Grid */}
+          <div className="section-block">
+            <h2 className="section-title">Quick Actions</h2>
             <div className="actions-grid">
-
               {[
-                {
-                  label: "Find your Safe Stay",
-                  icon: <FaShieldAlt />,
-                  gradient:
-                    "linear-gradient(135deg,#3b82f6,#1d4ed8)",
-                },
-                {
-                  label: "Find Compatible Person",
-                  icon: <FaUsers />,
-                  gradient:
-                    "linear-gradient(135deg,#10b981,#059669)",
-                },
-                {
-                  label: "Meet Local Guides",
-                  icon: <FaMapMarkerAlt />,
-                  gradient:
-                    "linear-gradient(135deg,#f59e0b,#d97706)",
-                },
-                {
-                  label: "Manage your Expenses",
-                  icon: <FaWallet />,
-                  gradient:
-                    "linear-gradient(135deg,#8b5cf6,#7c3aed)",
-                },
+                { label: "Find your Safe Stay", icon: <FaShieldAlt />, color: "var(--neon-blue)" },
+                { label: "Find Compatible Person", icon: <FaUsers />, color: "var(--neon-emerald)" },
+                { label: "Meet Local Guides", icon: <FaMapMarkerAlt />, color: "var(--neon-amber)" },
+                { label: "Manage your Expenses", icon: <FaWallet />, color: "var(--neon-purple)" },
               ].map((btn, i) => (
-
                 <button
                   key={i}
                   className="action-neon-btn"
-                  style={{
-                    "--btn-grad": btn.gradient,
-                  }}
+                  style={{ "--accent-glow": btn.color }}
                 >
-                  <span className="action-btn-icon">
-                    {btn.icon}
-                  </span>
-
-                  {btn.label}
-
+                  <span className="action-btn-icon">{btn.icon}</span>
+                  <span className="action-btn-label">{btn.label}</span>
                 </button>
-
               ))}
-
             </div>
-
           </div>
 
-          {/* Recent Activity */}
-
+          {/* Premium Timeline Activity Stream */}
           <div className="section-block">
-
-            <h2 className="section-title mb-3">
-              Recent Activity
-            </h2>
-
+            <h2 className="section-title">Recent Activity</h2>
             <div className="timeline-card">
-
               {[
-                {
-                  category: "Accommodation",
-                  detail: "Sunrise PG House",
-                  time: "2 days ago",
-                  tagColor: "#3b82f6",
-                },
-                {
-                  category: "Roommate Match Found",
-                  detail: "John Doe matched with you",
-                  time: "3 days ago",
-                  tagColor: "#4ade80",
-                },
-                {
-                  category: "Review Received",
-                  detail: "Sarah gave you 5 stars",
-                  time: "1 day ago",
-                  tagColor: "#fbbf24",
-                },
+                { category: "Accommodation", detail: "Sunrise PG House", time: "2 days ago", tagColor: "#3b82f6" },
+                { category: "Roommate Match Found", detail: "John Doe matched with you", time: "3 days ago", tagColor: "#10b981" },
+                { category: "Review Received", detail: "Sarah gave you 5 stars", time: "1 day ago", tagColor: "#fbbf24" },
               ].map((activity, i) => (
-
-                <div
-                  key={i}
-                  className="timeline-item"
-                >
-
+                <div key={i} className="timeline-item">
                   <div
                     className="timeline-indicator"
                     style={{
                       backgroundColor: activity.tagColor,
-                      boxShadow: `0 0 10px ${activity.tagColor}`,
+                      boxShadow: `0 0 12px ${activity.tagColor}`,
                     }}
                   ></div>
-
                   <div className="timeline-info">
-
                     <p className="timeline-head">
-                      <strong>{activity.category}</strong>
-                      {" — "}
-                      <span className="timeline-detail">
-                        {activity.detail}
-                      </span>
+                      <span className="activity-cat">{activity.category}</span>
+                      <span className="activity-divider">—</span>
+                      <span className="timeline-detail">{activity.detail}</span>
                     </p>
-
-                    <span className="timeline-timestamp">
-                      {activity.time}
-                    </span>
-
+                    <span className="timeline-timestamp">{activity.time}</span>
                   </div>
-
                 </div>
-
               ))}
-
             </div>
-
           </div>
 
         </main>
-
       </div>
-
     </div>
   );
 }

@@ -42,6 +42,7 @@ function ForgotPassword() {
     } finally {
       setLoading(false);
     }
+    navigate("/login");
   };
 
   return (

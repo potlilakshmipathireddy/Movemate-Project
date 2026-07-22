@@ -1,16 +1,18 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaUser, FaLock, FaEnvelope, FaPhone } from "react-icons/fa";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./register.css";
 
-function Register({ switchToLogin }) {
+function Register() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [mobile, setMobile] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const clearForm = () => {
     setUsername("");
@@ -79,11 +81,11 @@ function Register({ switchToLogin }) {
         throw new Error(message || "Registration Failed");
       }
 
-      alert("Registration Successful");
+      alert(message);
 
-      clearForm();
+     clearForm();
 
-      switchToLogin();
+     navigate("/login");
 
     } catch (error) {
       console.error(error);
@@ -235,7 +237,7 @@ function Register({ switchToLogin }) {
               <button
                 type="button"
                 className="switch-auth-btn"
-                onClick={switchToLogin}
+                onClick={() => navigate("/login")}
               >
                 Login here
               </button>

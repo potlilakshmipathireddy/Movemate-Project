@@ -13,7 +13,8 @@ import {
   FaVenusMars,
   FaEdit,
   FaArrowRight,
-  FaUserCheck
+  FaUserCheck,
+  FaTimes
 } from "react-icons/fa";
 
 function Account() {
@@ -46,48 +47,37 @@ function Account() {
     }
 
     try {
-      const response = await fetch(
-        "http://localhost:8080/auth/user/getProfile",
-        {
-          method: "GET",
-          headers: {
-            Authorization: "Bearer " + token,
-          },
-        }
-      );
+      const response = await fetch("http://localhost:8080/auth/user/getProfile", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
       const data = await response.json();
-      console.log("Fetched Profile Data: ", data);
       setProfile(data);
-
-      setFormData({
-        fullName: data.fullName || "",
-        age: data.age || "",
-        gender: data.gender || "",
-        currentCity: data.currentCity || "",
-        preferredCity: data.preferredCity || "",
-        preferredLanguage: data.preferredLanguage || "",
-        foodPreference: data.foodPreference || "",
-        budgetRange: data.budgetRange || "",
-        purposeOfStay: data.purposeOfStay || "",
-      });
+      populateForm(data);
     } catch (err) {
-      console.log(err);
-      // alert("Unable to load profile");
-      setFormData({
-        fullName:  "",
-        age:  "",
-        gender:  "",
-        currentCity:  "",
-        preferredCity:  "",
-        preferredLanguage:  "",
-        foodPreference:  "",
-        budgetRange:  "",
-        purposeOfStay:  "",
-      });
+      console.error("Fetch profile error:", err);
+      populateForm({});
     } finally {
       setLoading(false);
     }
+  };
+
+  // Helper to populate form fields safely
+  const populateForm = (data) => {
+    setFormData({
+      fullName: data?.fullName || "",
+      age: data?.age || "",
+      gender: data?.gender || "",
+      currentCity: data?.currentCity || "",
+      preferredCity: data?.preferredCity || "",
+      preferredLanguage: data?.preferredLanguage || "",
+      foodPreference: data?.foodPreference || "",
+      budgetRange: data?.budgetRange || "",
+      purposeOfStay: data?.purposeOfStay || "",
+    });
   };
 
   const handleChange = (e) => {
@@ -105,36 +95,34 @@ function Account() {
     });
   };
 
+  const handleDiscard = () => {
+    populateForm(profile); // Resets form values back to saved profile data
+    setIsEditing(false);
+  };
+
   const handleUpdate = async (e) => {
     if (e) e.preventDefault();
     const token = localStorage.getItem("accessToken");
 
     try {
-      const response = await fetch(
-        "http://localhost:8080/auth/user/updateProfile",
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + token,
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+      const response = await fetch("http://localhost:8080/auth/user/updateProfile", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(formData),
+      });
 
       const message = await response.text();
       alert(message);
 
       if (response.ok) {
-        setProfile({
-          ...profile,
-          ...formData,
-        });
+        setProfile((prev) => ({ ...prev, ...formData }));
         setIsEditing(false);
-        fetchProfile();
       }
     } catch (err) {
-      console.log(err);
+      console.error("Update profile error:", err);
       alert("Profile Update Failed");
     }
   };
@@ -148,14 +136,6 @@ function Account() {
     );
   }
 
-  // if (!profile) {
-  //   return (
-  //     <div className="premium-loader-container error">
-  //       <h2>Profile Context Missing</h2>
-  //     </div>
-  //   );
-  // }
-
   return (
     <div className="premium-profile-workspace">
       <div className="workspace-container">
@@ -167,14 +147,16 @@ function Account() {
               <FaUserCircle />
             </div>
             <div className="identity-text">
-              <div className="badge-tag">Account Workspace</div>
+              <span className="badge-tag">Account Workspace</span>
               <h1>{profile?.fullName || "User Account"}</h1>
-              <p>{profile?.user?.email || "No authenticated communication route"}</p>
+              <p className="user-email">
+                <FaEnvelope className="inline-icon" /> {profile?.user?.email || "No authenticated email"}
+              </p>
             </div>
           </div>
           
           {!isEditing && (
-            <button className="premium-edit-trigger" onClick={() => setIsEditing(true)}>
+            <button type="button" className="premium-edit-trigger" onClick={() => setIsEditing(true)}>
               <FaEdit /> Customize Profile
             </button>
           )}
@@ -189,11 +171,12 @@ function Account() {
               <h3 className="section-card-title"><FaUserCheck /> Identity Metrics</h3>
               
               <div className="input-field-block">
-                <label>Full Legal Name</label>
+                <label htmlFor="fullName">Full Legal Name</label>
                 <input
+                  id="fullName"
                   type="text"
                   name="fullName"
-                  value={formData.fullName || ""}
+                  value={formData.fullName}
                   onChange={handleChange}
                   disabled={!isEditing}
                   placeholder="E.g. Jane Doe"
@@ -202,23 +185,23 @@ function Account() {
               </div>
 
               <div className="input-field-block">
-                <label><FaEnvelope /> Bound Email Address</label>
+                <label>Bound Email Address</label>
                 <input type="email" value={profile?.user?.email || ""} disabled className="modern-textbox readonly" />
               </div>
 
               <div className="input-field-block">
-                <label><FaPhone /> Verified Mobile Path</label>
+                <label>Verified Mobile Path</label>
                 <input type="text" value={profile?.user?.mobileNumber || "Not Linked"} disabled className="modern-textbox readonly" />
               </div>
             </div>
 
-            {/* Demographics & Demands Card */}
+            {/* Demographics Card */}
             <div className="section-card-wrapper">
               <h3 className="section-card-title"><FaBirthdayCake /> Demographic Configurations</h3>
               
               <div className="input-field-block">
-                <label>Chronological Age</label>
-                <select name="age" value={formData.age || ""} onChange={handleChange} disabled={!isEditing} className="modern-select">
+                <label htmlFor="age">Chronological Age</label>
+                <select id="age" name="age" value={formData.age} onChange={handleChange} disabled={!isEditing} className="modern-select">
                   <option value="">Select Age Parameters</option>
                   {Array.from({ length: 45 }, (_, i) => i + 18).map((yr) => (
                     <option key={yr} value={yr}>{yr} Years Old</option>
@@ -235,6 +218,7 @@ function Account() {
                       key={g}
                       className={`ui-choice-chip ${formData.gender === g ? "active" : ""} ${!isEditing ? "disabled" : ""}`}
                       onClick={() => handleCustomSelect("gender", g)}
+                      disabled={!isEditing}
                     >
                       {g}
                     </button>
@@ -248,8 +232,8 @@ function Account() {
               <h3 className="section-card-title"><FaMapMarkerAlt /> Spatial Logistics</h3>
               <div className="two-column-inner-grid">
                 <div className="input-field-block">
-                  <label>Current Base City</label>
-                  <select name="currentCity" value={formData.currentCity || ""} onChange={handleChange} disabled={!isEditing} className="modern-select">
+                  <label htmlFor="currentCity">Current Base City</label>
+                  <select id="currentCity" name="currentCity" value={formData.currentCity} onChange={handleChange} disabled={!isEditing} className="modern-select">
                     <option value="">Choose active city location</option>
                     <option value="Hyderabad">Hyderabad</option>
                     <option value="Bangalore">Bangalore</option>
@@ -258,8 +242,8 @@ function Account() {
                   </select>
                 </div>
                 <div className="input-field-block">
-                  <label>Destination Target (Preferred City)</label>
-                  <select name="preferredCity" value={formData.preferredCity || ""} onChange={handleChange} disabled={!isEditing} className="modern-select">
+                  <label htmlFor="preferredCity">Destination Target (Preferred City)</label>
+                  <select id="preferredCity" name="preferredCity" value={formData.preferredCity} onChange={handleChange} disabled={!isEditing} className="modern-select">
                     <option value="">Choose structural target city</option>
                     <option value="Hyderabad">Hyderabad</option>
                     <option value="Bangalore">Bangalore</option>
@@ -274,12 +258,13 @@ function Account() {
             <div className="section-card-wrapper">
               <h3 className="section-card-title sub-green"><FaUtensils /> Sustenance Matrices</h3>
               <div className="interactive-chip-stack">
-                {["Vegetarian", "Non-Vegetarian", "Eggetarian", "Vegan"].map((food) => (
+                {["Vegetarian", "Non-Vegetarian", ].map((food) => (
                   <button
                     type="button"
                     key={food}
                     className={`ui-choice-chip stack-mode glow-green ${formData.foodPreference === food ? "active" : ""} ${!isEditing ? "disabled" : ""}`}
                     onClick={() => handleCustomSelect("foodPreference", food)}
+                    disabled={!isEditing}
                   >
                     {food}
                   </button>
@@ -302,6 +287,7 @@ function Account() {
                     key={b.value}
                     className={`ui-choice-chip stack-mode glow-orange ${formData.budgetRange === b.value ? "active" : ""} ${!isEditing ? "disabled" : ""}`}
                     onClick={() => handleCustomSelect("budgetRange", b.value)}
+                    disabled={!isEditing}
                   >
                     {b.label}
                   </button>
@@ -314,8 +300,8 @@ function Account() {
               <h3 className="section-card-title sub-purple"><FaBriefcase /> Focus Objectives</h3>
               <div className="two-column-inner-grid items-center">
                 <div className="input-field-block">
-                  <label><FaLanguage /> Functional Dialect</label>
-                  <select name="preferredLanguage" value={formData.preferredLanguage} onChange={handleChange} disabled={!isEditing} className="modern-select">
+                  <label htmlFor="preferredLanguage"><FaLanguage /> Functional Dialect</label>
+                  <select id="preferredLanguage" name="preferredLanguage" value={formData.preferredLanguage} onChange={handleChange} disabled={!isEditing} className="modern-select">
                     <option value="">Assign primary speech dialect</option>
                     <option value="English">English Dialect</option>
                     <option value="Hindi">Hindi Dialect</option>
@@ -331,6 +317,7 @@ function Account() {
                         key={p}
                         className={`ui-choice-chip glow-purple ${formData.purposeOfStay === p ? "active" : ""} ${!isEditing ? "disabled" : ""}`}
                         onClick={() => handleCustomSelect("purposeOfStay", p)}
+                        disabled={!isEditing}
                       >
                         {p}
                       </button>
@@ -345,11 +332,11 @@ function Account() {
           {/* Action Hub Drawer */}
           {isEditing && (
             <div className="workspace-actions-hub">
+              <button type="button" className="text-discard-btn" onClick={handleDiscard}>
+                <FaTimes /> Discard Alterations
+              </button>
               <button type="submit" className="neon-commit-btn">
                 Commit Modifications <FaArrowRight />
-              </button>
-              <button type="button" className="text-discard-btn" onClick={() => setIsEditing(false)}>
-                Discard Alterations
               </button>
             </div>
           )}

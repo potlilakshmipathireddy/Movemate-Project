@@ -47,10 +47,7 @@ function ResetPassword() {
     if (!response.ok) {
       throw new Error(message);
     }
-
-    alert(message || "Password Reset Successful");
-
-    navigate("/");
+    navigate("/login?reset=true");
   } catch (error) {
     console.error(error);
     alert(error.message);
@@ -180,7 +177,7 @@ function ResetPassword() {
               <button
                 type="button"
                 className="switch-auth-btn"
-                onClick={() => navigate("/")}
+                onClick={() => navigate("/login")}
               >
                 Login
               </button>
