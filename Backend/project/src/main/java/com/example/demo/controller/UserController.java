@@ -1,6 +1,5 @@
 package com.example.demo.controller;
 
-import java.io.IOException;
 import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
@@ -33,8 +32,6 @@ import com.example.demo.services.PasswordResetTokenService;
 import com.example.demo.services.RefreshTokenService;
 import com.example.demo.services.UserInfoService;
 import com.example.demo.services.UserProfileService;
-
-import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
 @RequestMapping("/auth")
@@ -97,6 +94,7 @@ public class UserController {
 
         return ResponseEntity.ok("Email Verified Successfully");
     }
+
     @PostMapping("/generateToken")
     public JwtResponse authenticateAndGetToken(@RequestBody AuthRequest authRequest) {
 
@@ -107,9 +105,9 @@ public class UserController {
 
         if (authentication.isAuthenticated()) {
 
-        	UserInfo user = service.findByEmail(authRequest.getUsername());
+            UserInfo user = service.findByEmail(authRequest.getUsername());
 
-        	String accessToken = jwtService.generateToken(user);
+            String accessToken = jwtService.generateToken(user);
             RefreshToken refreshToken =
                     refreshTokenService.createRefreshToken(authRequest.getUsername());
 
@@ -138,7 +136,7 @@ public class UserController {
         UserInfo user = token.getUser();
 
         String accessToken =
-        		jwtService.generateToken(user);
+                jwtService.generateToken(user);
 
         return new JwtResponse(
                 accessToken,
@@ -147,11 +145,13 @@ public class UserController {
     }
 
     @PostMapping("/logout")
-    public String logout(@RequestBody RefreshTokenRequest request) {
+    public ResponseEntity<String> logout(@RequestBody RefreshTokenRequest request) {
 
         refreshTokenService.deleteByToken(request.getRefreshToken());
 
-        return "Logout Successful";
+        SecurityContextHolder.clearContext();
+
+        return ResponseEntity.ok("Logout Successful");
     }
 
     @PutMapping("/changePassword")
@@ -180,8 +180,6 @@ public class UserController {
         return service.resetPassword(request);
     }
 
-    
-
     @PostMapping("/user/createProfile")
     public String createProfile(@RequestBody UserProfileRequest request) {
 
@@ -192,6 +190,7 @@ public class UserController {
 
         return userProfileService.createProfile(request, email);
     }
+
     @GetMapping("/user/getProfile")
     public ResponseEntity<UserProfile> getProfile() {
 
@@ -208,6 +207,7 @@ public class UserController {
 
         return ResponseEntity.ok(profile);
     }
+
     @PutMapping("/user/updateProfile")
     public String updateProfile(@RequestBody UpdateProfileRequest request) {
 
@@ -218,22 +218,21 @@ public class UserController {
 
         return userProfileService.updateProfile(request, email);
     }
-    @GetMapping("/user/basicinfo")
-    public BasicInfo getInfo()
-     {
-    	String email=SecurityContextHolder
-    			.getContext()
-    			.getAuthentication()
-    			.getName();
-    	UserInfo user=service.findByEmail(email);
-    	 return  new BasicInfo(user.getName(),user.getEmail(),user.getMobileNumber());
-     }
 
-  
+    @GetMapping("/user/basicinfo")
+    public BasicInfo getInfo() {
+        String email = SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getName();
+        UserInfo user = service.findByEmail(email);
+        
+        // Updated to pass user.getRoles() dynamically
+        return new BasicInfo(user.getName(), user.getEmail(), user.getMobileNumber(), user.getRoles());
+    }
 
     @GetMapping("/user/userProfile")
     public String userProfile() {
         return "Welcome to User Dashboard!";
     }
-   
 }

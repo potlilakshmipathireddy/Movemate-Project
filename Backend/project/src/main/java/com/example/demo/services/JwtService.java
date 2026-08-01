@@ -109,6 +109,7 @@ public class JwtService {
 
         return Jwts.parserBuilder()
                 .setSigningKey(getSignKey())
+                .setAllowedClockSkewSeconds(60)
                 .build()
                 .parseClaimsJws(token)
                 .getBody();

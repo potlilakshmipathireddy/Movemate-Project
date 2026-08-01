@@ -85,11 +85,8 @@ public class RefreshTokenService {
     // Delete by Token
     public void deleteByToken(String token) {
 
-        RefreshToken refreshToken = refreshTokenRepository.findByToken(token)
-                .orElseThrow(() ->
-                        new RuntimeException("Refresh Token not found"));
-
-        refreshTokenRepository.delete(refreshToken);
+        refreshTokenRepository.findByToken(token)
+                .ifPresent(refreshTokenRepository::delete);
     }
 
 }
